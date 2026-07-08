@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Dispatch",
+  "description": "One reviewed entry from a research run. Every downstream surface (site, feed, report) renders from this shape.",
+  "type": "object",
+  "required": ["title", "source", "date", "note"],
+  "properties": {
+    "title": { "type": "string", "description": "What was found" },
+    "source": { "type": "string", "description": "Where it was found (publication, page, feed)" },
+    "url": { "type": "string", "format": "uri", "description": "Exact-page proof link" },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "Source publication date" },
+    "note": { "type": "string", "description": "Why it cleared the bar (editorial judgment, kept short)" },
+    "lane": { "type": "string", "description": "Which run lane produced it" },
+    "status": { "type": "string", "enum": ["new", "published", "held"], "default": "new" }
+  }
+}
